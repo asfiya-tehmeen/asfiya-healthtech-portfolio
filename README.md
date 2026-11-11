@@ -1,0 +1,47 @@
+# Asfiya Tehmeen · Portfolio
+
+Healthcare data and AI portfolio: medical insurance, pharma commercial, medtech safety and clinical-trial AI. Plain HTML, CSS and JavaScript, so there is no build step.
+
+## Pages
+
+| Page | What it is |
+|---|---|
+| `index.html` | Home, laid out as numbered "frames" (cover, about, problems, experience, impact, work, dashboards, healthcare journey, notes, toolkit, contact) |
+| `project.html?p=<slug>` | Case study for each project: problem, architecture, results, findings, dashboard, analysis figures, limits |
+| `dashboards.html` | All 16 dashboards: Power BI screenshots and live, interactive PharmaDash HTML dashboards |
+| `notes.html` | "My notes": reads the Obsidian vaults directly from GitHub |
+
+## Edit content
+
+- **Projects, numbers, dashboards, links:** `assets/js/data.js`. Every page reads from this one file.
+- **Homepage text (about, experience, toolkit):** `index.html`.
+- **Images:** `assets/img/<project>/`. **PharmaDash dashboards:** `dashboards/pharmadash/`.
+- **Design tokens (colours, fonts):** top of `assets/css/style.css`.
+
+## Connect the notes vaults
+
+The notes page reads public GitHub repositories at page load, so a new note pushed to the vault appears on the site without redeploying.
+
+1. Push each Obsidian vault to its own **public** GitHub repository.
+2. Open `assets/js/notes.js` and set `owner` and `repo` for each entry in `NOTES_CONFIG.vaults`. Use `root` if the vault sits in a sub-folder.
+3. Folders matching `NOTES_CONFIG.exclude` (by default interview prep, target companies, portfolio planning, hidden folders and Obsidian's `Welcome.md`) are hidden from the site. They are still public in the repository, so remove anything private from the repo itself.
+
+Supported Obsidian syntax: `[[wikilinks]]` and `[[note|alias]]`, `![[image.png]]` embeds, callouts (`> [!note]`), `#tags`, front matter (hidden), and `%% comments %%` (hidden). Anonymous GitHub API calls are limited to 60 per hour per visitor; the site makes one or two per vault and caches the index for the session.
+
+## Run locally
+
+```bash
+python -m http.server 8000      # then open http://localhost:8000
+```
+
+Open it through a local server rather than double-clicking the file, so the notes and embedded dashboards load.
+
+## Deploy on Vercel
+
+1. Push this folder to a GitHub repository (it can be the repository root).
+2. On vercel.com: **Add New → Project → Import** the repository. Framework preset: **Other**. Leave the build command empty and set the output directory to the repo root (or to `portfolio/` if this folder sits inside a larger repo).
+3. Deploy. `vercel.json` enables clean URLs (`/dashboards`, `/notes`, `/project?p=denialguard`).
+
+## Data honesty
+
+Every number on the site comes from the projects' own run outputs (`reports/` in each repository). Projects on simulated data are labelled **Simulated**, and their pages say so before showing results.
