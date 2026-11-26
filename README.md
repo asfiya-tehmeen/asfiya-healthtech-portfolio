@@ -14,6 +14,9 @@ Healthcare data and AI portfolio: medical insurance, pharma commercial, medtech 
 ## Edit content
 
 - **Projects, numbers, dashboards, links:** `assets/js/data.js`. Every page reads from this one file.
+  - Each project has a `track` (`ai` or `analytics`), a `status` (`running`, `early` or `shipped`) with an optional `statusNote`, and a `question` / `answer` pair shown in the comment threads on the homepage. When a running evaluation finishes, update its numbers and set `status: "shipped"`.
+  - **Build log (Lab notebook):** add a line to the top of `window.BUILDLOG` at the end of `data.js`, e.g. `{ d: "2026-11-30", p: "pv-intake-agent", tag: "eval", t: "What happened, with the real number." }`. Tags: `fix`, `run`, `eval`, `data`, `build`, `ship`. The homepage counters update automatically.
+  - Optional case-study artifacts: `verifierDemo` (claims the verifier rejected) and `trace` (one agent tool call with its citation).
 - **Homepage text (about, experience, toolkit):** `index.html`.
 - **Images:** `assets/img/<project>/`. **PharmaDash dashboards:** `dashboards/pharmadash/`.
 - **Design tokens (colours, fonts):** top of `assets/css/style.css`.
