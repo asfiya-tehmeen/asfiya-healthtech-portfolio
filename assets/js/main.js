@@ -62,6 +62,13 @@
   };
   const bySlug = (s) => P.find((p) => p.slug === s);
 
+  /* GitHub link with the GitHub mark (octicon "mark-github") */
+  const GH_SVG = '<svg class="gh-mark" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
+  const ghLink = (url, label, big) => url
+    ? `<a class="gh${big ? " big" : ""}" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(label || "Repository")} on GitHub (opens in a new tab)">${GH_SVG}<span>${esc(label || "Repo")}</span></a>`
+    : "";
+  window.ghLink = ghLink;
+
   /* ---- lightbox ---- */
   const lb = document.getElementById("lightbox");
   let lastFocus = null;
@@ -124,7 +131,7 @@
         <div class="msg reply">
           <div class="who"><span class="av data">◆</span><b>The data</b><span class="tstate ${cls}">${lab}</span></div>
           <p>${esc(p.answer)}</p>
-          <a class="link-arrow" href="project.html?p=${esc(p.slug)}">${esc(p.title)}</a>
+          <div class="thread-links"><a class="link-arrow" href="project.html?p=${esc(p.slug)}">${esc(p.title)}</a>${ghLink(p.repo, "Repo")}</div>
         </div>
       </article>`;
     }).join("");
@@ -142,14 +149,14 @@
       const visual = t
         ? `<div class="thumb"><img src="${esc(t)}" alt="" loading="lazy"></div>`
         : `<div class="flow-mini" aria-hidden="true">${p.flow.slice(0, 3).map((f) => `<div>${esc(f[0])}</div>`).join("")}<div class="more">+${p.flow.length - 3} more steps</div></div>`;
-      return `<a class="proj-card" href="project.html?p=${esc(p.slug)}">
+      return `<article class="proj-card">
         <div class="row"><span class="c-${esc(p.color)}">${esc(p.code)}</span>${statusChip(p.status)}</div>
-        <h3>${esc(p.title)}</h3>
+        <h3><a class="card-link" href="project.html?p=${esc(p.slug)}">${esc(p.title)}</a></h3>
         <p>${esc(p.subtitle)}</p>
         ${visual}
         <div class="stat"><b>${esc(p.headline.v)}</b><span>${esc(p.headline.d)}</span></div>
-        <div class="foot-row"><span class="link-arrow go">Case study</span>${chip(p.data)}</div>
-      </a>`;
+        <div class="foot-row"><span class="link-arrow go" aria-hidden="true">Case study</span>${ghLink(p.repo, "Repo")}${chip(p.data)}</div>
+      </article>`;
     };
     const render = () => {
       tabs.innerHTML = groups.map(([k, l]) => {
@@ -217,6 +224,7 @@
         <div class="acts">
           <button class="link-arrow" type="button" data-open="${i}">${d.type === "html" ? "Open live" : "View"}</button>
           ${p ? `<a class="link-arrow" href="project.html?p=${esc(p.slug)}">Case study</a>` : ""}
+          ${p ? ghLink(p.repo, "Repo") : ""}
         </div>
       </div>
     </article>`;

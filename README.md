@@ -17,6 +17,8 @@ Healthcare data and AI portfolio: medical insurance, pharma commercial, medtech 
   - Each project has a `track` (`ai` or `analytics`), a `status` (`running`, `early` or `shipped`) with an optional `statusNote`, and a `question` / `answer` pair shown in the comment threads on the homepage. When a running evaluation finishes, update its numbers and set `status: "shipped"`.
   - **Build log (Lab notebook):** add a line to the top of `window.BUILDLOG` at the end of `data.js`, e.g. `{ d: "2026-11-30", p: "pv-intake-agent", tag: "eval", t: "What happened, with the real number." }`. Tags: `fix`, `run`, `eval`, `data`, `build`, `ship`. The homepage counters update automatically.
   - Optional case-study artifacts: `verifierDemo` (claims the verifier rejected) and `trace` (one agent tool call with its citation).
+  - The GitHub buttons use each project's `repo` URL.
+- **Case-study write-ups:** `assets/js/casestudies.js`, one entry per project slug, rendered in this order: 01 Executive summary · 02 Context & problem (with baseline metrics) · 03 Constraints & requirements · 04 Solution architecture (diagram built from the project's `flow`) · 05 Trade-offs & decisions · 06 Implementation & delivery · 07 Measurable impact (baseline → result table, plus dashboards, figures and artifacts) · 08 Lessons learned (what worked, what I'd change, roadmap).
 - **Homepage text (about, experience, toolkit):** `index.html`.
 - **Images:** `assets/img/<project>/`. **PharmaDash dashboards:** `dashboards/pharmadash/`.
 - **Design tokens (colours, fonts):** top of `assets/css/style.css`.
