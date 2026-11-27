@@ -744,3 +744,45 @@ table.t tr:last-child td { border-bottom: 0; }
 .lesson.next .head { background: var(--slate); }
 .lesson ul { margin: 0; padding: 12px 16px 14px 30px; }
 .lesson li { margin: 4px 0; font-size: 15px; }
+
+/* ==========================================================================
+   v04.2 — impact as a canvas band, descriptive experience
+   ========================================================================== */
+
+/* impact: light "design canvas" band with a dot grid instead of the dark band */
+.canvas-band {
+  background-color: #e6ded2;
+  background-image: radial-gradient(rgba(34, 52, 75, .18) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.canvas-band .frame-head { border-color: var(--line); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+.tile { background: #fffdf9; border: 1.5px solid var(--line); border-top-width: 6px; padding: 16px 18px 18px; box-shadow: 4px 4px 0 rgba(34, 52, 75, .12); }
+.tile.brick { border-top-color: var(--brick); }
+.tile.slate { border-top-color: var(--slate); }
+.tile.mustard { border-top-color: var(--mustard); }
+.tile.sage { border-top-color: var(--sage); }
+.tile.navy { border-top-color: var(--navy); }
+.tile .k { font-family: var(--f-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tile .v { font-family: var(--f-display); font-weight: 800; font-size: clamp(40px, 4.6vw, 58px); line-height: 1.05; color: var(--ink); margin: 8px 0 6px; letter-spacing: -.01em; white-space: nowrap; font-variant-numeric: lining-nums; }
+.tile .d { font-size: 15px; color: var(--ink-2); max-width: 32ch; }
+
+/* experience: two-column rows */
+.xp { display: grid; gap: 0; border-top: 1.5px solid var(--line); }
+.xp-item { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 48px); padding: 26px 0 28px; border-bottom: 1.5px solid var(--line); }
+@media (max-width: 860px) { .xp-item { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+.xp-side { position: relative; }
+.xp-dot { display: block; width: 12px; height: 12px; margin-bottom: 14px; }
+.xp-side h3 { font-size: 26px; }
+.xp-side .role { color: var(--brick); font-weight: 600; margin: 6px 0 14px; }
+.xp-side .big-stat { margin-bottom: 4px; }
+.xp-ctx { font-family: var(--f-display); font-style: italic; font-size: 18px; color: var(--ink); margin: 0 0 12px; line-height: 1.4; }
+.xp-body ul:not(.xp-tools) { margin: 0; padding-left: 18px; }
+.xp-body ul:not(.xp-tools) li { margin: 0 0 8px; font-size: 15.5px; }
+.xp-body ul:not(.xp-tools) li b { color: var(--ink); }
+.xp-tools { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.xp-tools li { font-family: var(--f-mono); font-size: 11.5px; border: 1px solid var(--line); background: var(--paper-2); padding: 3px 8px; color: var(--ink); }

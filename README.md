@@ -33,6 +33,10 @@ The notes page reads public GitHub repositories at page load, so a new note push
 
 Supported Obsidian syntax: `[[wikilinks]]` and `[[note|alias]]`, `![[image.png]]` embeds, callouts (`> [!note]`), `#tags`, front matter (hidden), and `%% comments %%` (hidden). Anonymous GitHub API calls are limited to 60 per hour per visitor; the site makes one or two per vault and caches the index for the session.
 
+## After changing CSS or JavaScript
+
+Every page loads its scripts and stylesheet with a version tag, e.g. `assets/js/main.js?v=20261127a`. When you change any file in `assets/`, bump that tag in all five HTML files (`index`, `project`, `dashboards`, `notes`, `404`) so returning visitors get the new files. `vercel.json` also tells browsers to re-check `assets/` on every visit.
+
 ## Run locally
 
 ```bash

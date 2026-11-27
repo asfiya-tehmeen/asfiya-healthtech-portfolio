@@ -6,7 +6,7 @@
 
 window.SITE = {
   name: "Asfiya Tehmeen",
-  role: "Healthcare AI Engineer",
+  role: "Healthcare AI Engineer & Compliance Analyst",
   base: "Dubai, UAE",
   email: "asfiyatehmeen@gmail.com",
   linkedin: "https://www.linkedin.com/in/asfiya-tehmeen/",
