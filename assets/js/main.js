@@ -141,8 +141,8 @@
   const grid = document.getElementById("project-grid");
   if (grid) {
     const tabs = document.getElementById("work-tabs");
-    const groups = [["ai", "AI systems"], ["analytics", "Analytics foundations"], ["all", "All"]];
-    let cur = "ai";
+    const groups = [["analytics", "Healthcare analytics"], ["ai", "AI systems"], ["all", "All"]];
+    let cur = "analytics";
     try { const s = sessionStorage.getItem("work-tab"); if (s && groups.some((g) => g[0] === s)) cur = s; } catch (e) {}
     const card = (p) => {
       const t = thumbFor(p);
